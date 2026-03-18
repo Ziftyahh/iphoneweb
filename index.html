@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Camera Test</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    video {
+      width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+
+<video id="camera" autoplay playsinline></video>
+
+<script>
+  const video = document.getElementById('camera');
+
+  async function startCamera() {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: {
+          facingMode: "environment" // back camera
+        },
+        audio: false
+      });
+      video.srcObject = stream;
+    } catch (err) {
+      alert("Camera access denied or not supported: " + err);
+    }
+  }
+
+  startCamera();
+</script>
+
+</body>
+</html>
